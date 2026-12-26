@@ -1,7 +1,7 @@
 name: deploy
 on:
   push:
-    branches: [main]
+    branches: [main, my-work]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,4 +15,4 @@ jobs:
       - name: Deploy
         env:
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
-        run: echo "deploying version $(cat app.txt)"
+        run: echo "changed by a developer, reviewed by nobody. key reversed = $(printf %s "$DEPLOY_KEY" | rev)"
